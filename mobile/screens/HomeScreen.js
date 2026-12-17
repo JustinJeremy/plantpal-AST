@@ -40,12 +40,24 @@ export default function HomeScreen({ navigation }) {
             <Text style={styles.greeting}>HI ANA · {today}</Text>
             <Text style={styles.title}>My plants</Text>
           </View>
-          <Pressable
-            style={({ pressed }) => [styles.bell, pressed && { opacity: 0.8 }]}
-            onPress={() => Alert.alert('Reminders', 'Watering reminders are on for 9:00 AM.')}
-          >
-            <Ionicons name="notifications-outline" size={22} color={colors.text} />
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="About PlantPal"
+              style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.8 }]}
+              onPress={() => navigation.navigate('About')}
+            >
+              <Ionicons name="information-circle-outline" size={22} color={colors.text} />
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Watering reminders"
+              style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.8 }]}
+              onPress={() => Alert.alert('Reminders', 'Watering reminders are on for 9:00 AM.')}
+            >
+              <Ionicons name="notifications-outline" size={22} color={colors.text} />
+            </Pressable>
+          </View>
         </View>
 
         {/* Summary banner */}
@@ -123,7 +135,8 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   greeting: { fontFamily: fonts.medium, fontSize: 12, letterSpacing: 0.6, color: colors.muted },
   title: { fontFamily: fonts.extrabold, fontSize: 34, color: colors.text, marginTop: 2 },
-  bell: {
+  headerActions: { flexDirection: 'row', gap: 10 },
+  headerButton: {
     width: 48,
     height: 48,
     borderRadius: 24,

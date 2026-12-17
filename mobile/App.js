@@ -12,6 +12,7 @@ import {
 } from '@expo-google-fonts/inter';
 import HomeScreen from './screens/HomeScreen';
 import DetailScreen from './screens/DetailScreen';
+import AboutScreen from './screens/AboutScreen';
 import { colors, fonts } from './theme';
 
 const Stack = createNativeStackNavigator();
@@ -43,6 +44,7 @@ export default function App() {
         >
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
           <Stack.Screen name="Detail" component={DetailScreen} options={{ title: 'Plant detail' }} />
+          <Stack.Screen name="About" component={AboutScreen} options={{ title: 'About PlantPal' }} />
         </Stack.Navigator>
       </NavigationContainer>
       <StatusBar style="dark" />
